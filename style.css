@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --fundo: #0b1020;
+  --painel: #121a2e;
+  --texto: #f4f6ff;
+  --suave: #aab4cc;
+  --destaque: #73e0c1;
+  --linha: rgba(255,255,255,.10);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+}
+.container { width: min(1080px, 88%); margin: 0 auto; }
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11,16,32,.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--linha);
+}
+.nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; }
+.logo {
+  color: var(--texto);
+  font: 700 30px 'Space Grotesk', sans-serif;
+  text-decoration: none;
+}
+.logo span, .hero h1 span { color: var(--destaque); }
+.links { display: flex; gap: 28px; }
+.links a { color: var(--suave); text-decoration: none; font-size: 14px; }
+.links a:hover { color: var(--destaque); }
+.hero {
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 60px;
+  padding-top: 55px;
+  padding-bottom: 70px;
+}
+.etiqueta {
+  color: var(--destaque);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+.hero h1 {
+  margin: 12px 0 0;
+  font: 700 clamp(42px, 7vw, 70px)/1.08 'Space Grotesk', sans-serif;
+  letter-spacing: -2px;
+}
+.hero h2 { margin: 18px 0 12px; font-size: 21px; font-weight: 500; }
+.resumo, .texto-secao { max-width: 620px; color: var(--suave); }
+.botao {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: var(--destaque);
+  color: #071711;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s, filter .2s;
+}
+.botao:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.cartao-destaque {
+  min-height: 300px;
+  padding: 38px;
+  border: 1px solid var(--linha);
+  border-radius: 24px;
+  background: radial-gradient(circle at top right, rgba(115,224,193,.18), transparent 55%), var(--painel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0,0,0,.22);
+}
+.circulo {
+  width: 112px; height: 112px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--destaque); color: #071711;
+  font: 700 58px 'Space Grotesk', sans-serif;
+}
+.cartao-titulo { margin: 25px 0 2px; font: 600 19px 'Space Grotesk', sans-serif; }
+.cartao-subtitulo { margin: 0; color: var(--suave); font-size: 13px; }
+.secao { padding-top: 85px; padding-bottom: 90px; }
+.fundo { background: #10172a; }
+.titulo-secao { margin: 5px 0 18px; font: 700 36px 'Space Grotesk', sans-serif; }
+.projetos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+.projeto {
+  padding: 25px;
+  border: 1px solid var(--linha);
+  border-radius: 15px;
+  background: var(--painel);
+}
+.numero { color: var(--destaque); font: 600 13px 'Space Grotesk', sans-serif; }
+.projeto h3 { margin: 12px 0 8px; font: 600 20px 'Space Grotesk', sans-serif; }
+.projeto p { color: var(--suave); font-size: 14px; }
+.tag {
+  display: inline-block; margin-top: 10px; padding: 5px 9px;
+  border-radius: 5px; background: rgba(115,224,193,.10);
+  color: var(--destaque); font-size: 11px; font-weight: 700;
+}
+.contato { background: #142337; }
+.botao-claro { background: var(--texto); }
+.rodape { padding: 22px; border-top: 1px solid var(--linha); text-align: center; color: var(--suave); font-size: 12px; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 35px; min-height: auto; padding-top: 75px; }
+  .cartao-destaque { min-height: 250px; }
+  .projetos-grid { grid-template-columns: 1fr; }
+  .secao { padding-top: 65px; padding-bottom: 65px; }
+}
+@media (max-width: 420px) {
+  .links { gap: 13px; }
+  .links a { font-size: 12px; }
+  .nav { min-height: 62px; }
+  .hero h2 { font-size: 18px; }
+}
